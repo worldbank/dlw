@@ -1,3 +1,7 @@
+# dlw (development version)
+
+* `dlw_server_inventory()` compares character filters without regard to case, so `dlw_get_gmd(filename = )` finds a file whose name in the catalog is not all upper case (for example one that ends in ".dta").
+
 # dlw 0.2.0
 
 ## Breaking changes

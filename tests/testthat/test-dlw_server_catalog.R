@@ -48,3 +48,38 @@ test_that("add_gmd_vars handles file names with a repeated extension", {
   expect_equal(ctl$Module, c("ALL", "ALL"))
   expect_equal(ctl$ext, c("DO", "DTA"))
 })
+
+test_that("dlw_server_inventory finds a file by name whatever its case", {
+  catalog <- data.table::data.table(
+    Country  = "COL",
+    Year     = 2024L,
+    Module   = c("GPWG", "ALL"),
+    FileName = c("COL_2024_GEIH_v01_M_V01_A_GMD_GPWG.dta",
+                 "COL_2024_GEIH_v01_M_V01_A_GMD_ALL.dta"),
+    Ext      = "dta"
+  )
+  local_mocked_bindings(dlw_server_catalog = \(...) data.table::copy(catalog))
+
+  # as stored in the catalog
+  found <- dlw_server_inventory(
+    "COL",
+    server   = "GMD",
+    fileName = "COL_2024_GEIH_v01_M_V01_A_GMD_GPWG.dta"
+  )
+  expect_equal(found$FileName, "COL_2024_GEIH_v01_M_V01_A_GMD_GPWG.dta")
+
+  # all upper case, as dlw_get_gmd() sends it
+  found <- dlw_server_inventory(
+    "COL",
+    server   = "GMD",
+    fileName = "COL_2024_GEIH_V01_M_V01_A_GMD_GPWG.DTA"
+  )
+  expect_equal(found$FileName, "COL_2024_GEIH_v01_M_V01_A_GMD_GPWG.dta")
+
+  # other filters still apply
+  found <- dlw_server_inventory("col", server = "GMD", year = 2024L,
+                                module = "all")
+  expect_equal(found$FileName, "COL_2024_GEIH_v01_M_V01_A_GMD_ALL.dta")
+  expect_equal(nrow(dlw_server_inventory("COL", server = "GMD", year = 2023L)),
+               0L)
+})

@@ -93,7 +93,14 @@ dlw_server_inventory <- function(country,
 
   # create condition for arguments not NULL
   cnds <- lapply(args_info, \(.) {
-    paste(simpleCap(.), ., sep = " %in% ")
+    column <- simpleCap(.)
+    # Character arguments are in upper case (see above), so the catalog
+    # column is compared in upper case too. File names keep their own case
+    # in the catalog (for example a ".dta" ending or a "v01" version).
+    if (is.character(args[[.]])) {
+      column <- paste0("toupper(", column, ")")
+    }
+    paste(column, ., sep = " %in% ")
   }) |>
     # append them together
     paste(collapse = " & ") |>

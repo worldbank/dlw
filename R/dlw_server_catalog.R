@@ -72,8 +72,11 @@ dlw_server_inventory <- function(country,
                                  server = NULL,
                                  ...) {
 
-  # Capture ... arguments as a list
-  dots <- list(...)
+  ctl <- dlw_server_catalog(server = server, verbose = FALSE)
+  filter_inventory(ctl, country, list(...))
+}
+
+filter_inventory <- function(ctl, country, dots) {
   # Combine country and ... into a single list of arguments
   args <- c(list(country = country), dots) |>
     lapply(\(.) {
@@ -87,9 +90,6 @@ dlw_server_inventory <- function(country,
   # get names of arguments that are not null
   args_info <- Filter(Negate(is.null), args) |>
     names()
-
-  ctl <- dlw_server_catalog(server = server,
-                            verbose = FALSE)
 
   # create condition for arguments not NULL
   cnds <- lapply(args_info, \(.) {
@@ -114,6 +114,9 @@ dlw_server_inventory <- function(country,
 
 
 
+harmonized_pattern <-
+  "^[A-Za-z]+_[0-9]{4}_[^_]+_[Vv][0-9]{2}_M_[Vv][0-9]{2}_A_[^_]+_[^_]+\\.[A-Za-z]+$"
+
 #' Add GMD vars to GMD server catalog
 #'
 #' @param ctl data.table of server catalog raw
@@ -134,8 +137,7 @@ add_gmd_vars <- function(ctl) {
     "ext"
   )
 
-  ptt <- "^[A-Za-z]+_[0-9]{4}_[^_]+_[Vv][0-9]{2}_M_[Vv][0-9]{2}_A_[^_]+_[^_]+\\.[A-Za-z]+$"
-  ctl[grepl(ptt, FileName),
+  ctl[grepl(harmonized_pattern, FileName),
       (vars) := tstrsplit(FileName, split = "_|[.]", fill = NA,
                           keep = seq_along(vars))
   ][, (vars) := lapply(.SD, toupper),

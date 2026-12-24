@@ -15,7 +15,8 @@ dlw_get_gmd(
   latest_version = TRUE,
   latest_year = FALSE,
   verbose = getOption("dlw.verbose"),
-  ...
+  ...,
+  fileserver = getOption("dlw.fileserver", FALSE)
 )
 }
 \arguments{
@@ -25,7 +26,7 @@ dlw_get_gmd(
 
 \item{module}{character: module of GMD collection (e.g., ALL, GPWG, L)}
 
-\item{survey}{character: survey acronyn}
+\item{survey}{character: survey acronym}
 
 \item{filename}{character: File name}
 
@@ -45,7 +46,7 @@ available. This is the default.}
 \item{verbose}{logical: whether to display info}
 
 \item{...}{
-  Arguments passed on to \code{\link[=dlw_get_data]{dlw_get_data}}
+  Arguments passed on to \code{\link{dlw_get_data}}
   \describe{
     \item{\code{local_dir}}{character: Local directory to save data. Default available
 in option dlw.local_dir which is set initially as "".}
@@ -54,25 +55,35 @@ is TRUE if `local_dir` exists.}
     \item{\code{local_overwrite}}{logical. Whether to overwrite any saved data. Default
 is FALSE}
   }}
+
+\item{fileserver}{Set to TRUE to read harmonized GMD survey files (.dta)
+directly from a connected drive. Set the private R option
+`dlw.fileserver_root` or the environment variable `DLW_FILESERVER_ROOT`
+to the GMD folder containing country folders. Use a Windows network path
+or a mounted folder on macOS. The option takes precedence.
+This mode reads into memory only, ignores pin settings, and stops on
+failure without calling the API. Default: `getOption("dlw.fileserver", FALSE)`.}
 }
 \value{
 If the call is unique, it will return the data. If not, it will
   return the posibilities for the user to choose.
 }
 \description{
-This is a wrapper of dlw_get_data. It just build the calls to dlw_get_data,
-for ease of use.
+Find a survey in the online catalog or on the GMD drive. Both use the
+same selection rules. If several files match, the returned calls keep
+the selected source even if the session option changes.
 }
 \examples{
 \dontrun{
   dlw_get_gmd("PRY", 2010, "GPWG") # latest version of 2010
-  dlw_get_gmd("PRY", module = "GPWG") # latest year and latest version
+  dlw_get_gmd("PRY", module = "GPWG", latest_year = TRUE)
+  dlw_get_gmd("PRY", 2010, "GPWG", fileserver = TRUE)
 }
 }
 \seealso{
-Other GMD utilities: 
-\code{\link{dlw_get_gmd_support}()},
-\code{\link{eval_gmd_call}()},
-\code{\link{gmd_calls}()}
+Other GMD utilities:
+\code{\link[=dlw_get_gmd_support]{dlw_get_gmd_support()}},
+\code{\link[=eval_gmd_call]{eval_gmd_call()}},
+\code{\link[=gmd_calls]{gmd_calls()}}
 }
 \concept{GMD utilities}

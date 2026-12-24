@@ -1,5 +1,8 @@
 # dlw (development version)
 
+* `dlw_get_gmd()`, `dlw_get_data()` and `dlw_download_file()` can read GMD
+  surveys from a connected drive with `fileserver = TRUE`. Drive reads stay
+  in memory and never fall back to the API.
 * `dlw_server_inventory()` compares character filters without regard to case, so `dlw_get_gmd(filename = )` finds a file whose name in the catalog is not all upper case (for example one that ends in ".dta").
 
 # dlw 0.2.0

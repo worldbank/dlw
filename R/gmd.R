@@ -1,13 +1,16 @@
 
 #' Get GMD data.
 #'
-#' This is a wrapper of dlw_get_data. It just build the calls to dlw_get_data,
-#' for ease of use.
+#' Find a survey in the online catalog or on the GMD drive. Both use the
+#' same selection rules. If several files match, the returned calls keep
+#' the selected source even if the session option changes.
+#'
+#' @inheritParams dlw_get_data
 #'
 #' @inheritParams dlw_country_catalog
 #' @param year numeric: four digit year
 #' @param module character: module of GMD collection (e.g., ALL, GPWG, L)
-#' @param survey character: survey acronyn
+#' @param survey character: survey acronym
 #' @param filename character: File name
 #' @param vermast  character: Version of the master data in the form "vXX" where
 #'   X is a number of two digits like "01" or "02".
@@ -28,7 +31,8 @@
 #' @examples
 #' \dontrun{
 #'   dlw_get_gmd("PRY", 2010, "GPWG") # latest version of 2010
-#'   dlw_get_gmd("PRY", module = "GPWG") # latest year and latest version
+#'   dlw_get_gmd("PRY", module = "GPWG", latest_year = TRUE)
+#'   dlw_get_gmd("PRY", 2010, "GPWG", fileserver = TRUE)
 #' }
 dlw_get_gmd <- function(country_code,
                         year           = NULL,
@@ -40,9 +44,8 @@ dlw_get_gmd <- function(country_code,
                         latest_version = TRUE,
                         latest_year    = FALSE,
                         verbose        =  getOption("dlw.verbose"),
-                        ...) {
-
-
+                        ...,
+                        fileserver = getOption("dlw.fileserver", FALSE)) {
 
   # Automatically convert all character arguments to upper case
   arg_names <- sys.function() |>
@@ -65,11 +68,15 @@ dlw_get_gmd <- function(country_code,
     vermast = vermast,
     veralt = veralt
   )
-  ctl <- do.call(dlw_server_inventory, ctl_args)
+  inventory <- if (fileserver) drive_inventory else dlw_server_inventory
+  ctl <- do.call(inventory, ctl_args)
   # the catalog lists all file types (e.g., programs, zip), but only dta is data
   ctl <- ctl[tolower(Ext) == "dta"]
 
   if (nrow(ctl) == 0) {
+    if (fileserver) {
+      cli::cli_abort("No matching survey, module or version on the GMD drive.")
+    }
     arg_str <- paste(
       sapply(names(ctl_args), \(nm) paste0(nm, "=", deparse(ctl_args[[nm]]))),
       collapse = ", "
@@ -97,8 +104,14 @@ dlw_get_gmd <- function(country_code,
                   by = Year]
   }
 
+  # A unique drive match already has its path. Read it without a second scan.
+  if (fileserver && nrow(ctl) == 1L) {
+    return(setDT(read_table(ctl$FilePath[[1]], "dta", ctl$FileName[[1]])))
+  }
+
   calls <- gmd_calls(ctl = ctl,
                      country_code = country_code,
+                     fileserver = fileserver,
                      ...)
 
   if (length(calls) > 1) {
@@ -149,6 +162,8 @@ gmd_calls <- function(ctl,
 
 #' get Support files for GMD
 #'
+#' Support files require the online catalog. Turn off `dlw.fileserver` first.
+#'
 #' @inheritParams dlw_get_gmd
 #' @param module character: As of now, either CPIICP (the default) or CPI.
 #' @param filename character: Name of any other file of the Support collection
@@ -172,6 +187,9 @@ dlw_get_gmd_support <- function(module = c("CPIICP", "CPI"),
                                 verbose =  getOption("dlw.verbose"),
                                 filename = NULL) {
 
+  if (getOption("dlw.fileserver", FALSE)) {
+    cli::cli_abort("GMD Support files require the API. Turn off {.option dlw.fileserver} first.")
+  }
   module       <- match.arg(module)
   country_code <- "Support"
   ctl <- dlw_server_catalog(server = "GMD")

@@ -29,7 +29,7 @@ in the catalog (e.g., "Monthly_CPI.dta"). If given, `module` is ignored and
 data.table
 }
 \description{
-get Support files for GMD
+Support files require the online catalog. Turn off `dlw.fileserver` first.
 }
 \examples{
 \dontrun{
@@ -39,9 +39,9 @@ dlw_get_gmd_support(filename = "Monthly_CPI.dta", vermast = "v15")
 }
 }
 \seealso{
-Other GMD utilities: 
-\code{\link{dlw_get_gmd}()},
-\code{\link{eval_gmd_call}()},
-\code{\link{gmd_calls}()}
+Other GMD utilities:
+\code{\link[=dlw_get_gmd]{dlw_get_gmd()}},
+\code{\link[=eval_gmd_call]{eval_gmd_call()}},
+\code{\link[=gmd_calls]{gmd_calls()}}
 }
 \concept{GMD utilities}

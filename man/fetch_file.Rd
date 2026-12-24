@@ -4,7 +4,7 @@
 \alias{fetch_file}
 \title{Request a file from datalibweb}
 \usage{
-fetch_file(country_code, filename, server = NULL, ...)
+fetch_file(country_code, filename, server = NULL, ..., fileserver = FALSE)
 }
 \arguments{
 \item{country_code}{character: ISO3 code}
@@ -19,6 +19,14 @@ versions on the server, `vermast` and `veralt` (e.g., "v02") select one
 (sent to the API as `para1`); if neither is given, the latest version is
 used. `year` is required. If `collection` is not given, it is taken from
 harmonized file names (e.g., "GMD" in "COL_2010_GEIH_V04_M_V01_A_GMD_ALL.dta").}
+
+\item{fileserver}{Set to TRUE to read harmonized GMD survey files (.dta)
+directly from a connected drive. Set the private R option
+`dlw.fileserver_root` or the environment variable `DLW_FILESERVER_ROOT`
+to the GMD folder containing country folders. Use a Windows network path
+or a mounted folder on macOS. The option takes precedence.
+This mode reads into memory only, ignores pin settings, and stops on
+failure without calling the API. Default: `getOption("dlw.fileserver", FALSE)`.}
 }
 \value{
 A list with the raw `body`, `filename`, `content_type` and `status`

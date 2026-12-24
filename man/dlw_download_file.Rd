@@ -10,7 +10,8 @@ dlw_download_file(
   server = NULL,
   path = NULL,
   overwrite = FALSE,
-  ...
+  ...,
+  fileserver = getOption("dlw.fileserver", FALSE)
 )
 }
 \arguments{
@@ -22,13 +23,23 @@ dlw_download_file(
 
 \item{path}{character: where to save the file. If a directory, the file is
 saved in it with the name given by the API. If `NULL` (default), the
-file is not saved but returned as raw bytes.}
+file is returned as raw bytes. Leave this NULL for drive reads.
+For drive files, status 200 and content type application/dta describe
+a successful read. There is no HTTP response.}
 
 \item{overwrite}{logical: whether to replace an existing file at `path`.
 Default is FALSE.}
 
 \item{...}{additional request arguments (e.g., `year`, which is required,
 `vermast`, `veralt`, `collection`), as in [dlw_get_data].}
+
+\item{fileserver}{Set to TRUE to read harmonized GMD survey files (.dta)
+directly from a connected drive. Set the private R option
+`dlw.fileserver_root` or the environment variable `DLW_FILESERVER_ROOT`
+to the GMD folder containing country folders. Use a Windows network path
+or a mounted folder on macOS. The option takes precedence.
+This mode reads into memory only, ignores pin settings, and stops on
+failure without calling the API. Default: `getOption("dlw.fileserver", FALSE)`.}
 }
 \value{
 If `path` is `NULL`, the raw bytes of the file, with attributes

@@ -2,7 +2,7 @@
 % Please edit documentation in R/dlw_get_data.R
 \name{dlw_get_data}
 \alias{dlw_get_data}
-\title{Get data from datalibweb (refactored)}
+\title{Get data from datalibweb}
 \usage{
 dlw_get_data(
   country_code,
@@ -14,7 +14,8 @@ dlw_get_data(
   local_overwrite = FALSE,
   version = NULL,
   verbose = getOption("dlw.verbose"),
-  ...
+  ...,
+  fileserver = getOption("dlw.fileserver", FALSE)
 )
 }
 \arguments{
@@ -47,6 +48,14 @@ versions on the server, `vermast` and `veralt` (e.g., "v02") select one
 (sent to the API as `para1`); if neither is given, the latest version is
 used. `year` is required. If `collection` is not given, it is taken from
 harmonized file names (e.g., "GMD" in "COL_2010_GEIH_V04_M_V01_A_GMD_ALL.dta").}
+
+\item{fileserver}{Set to TRUE to read harmonized GMD survey files (.dta)
+directly from a connected drive. Set the private R option
+`dlw.fileserver_root` or the environment variable `DLW_FILESERVER_ROOT`
+to the GMD folder containing country folders. Use a Windows network path
+or a mounted folder on macOS. The option takes precedence.
+This mode reads into memory only, ignores pin settings, and stops on
+failure without calling the API. Default: `getOption("dlw.fileserver", FALSE)`.}
 }
 \value{
 data base request as data.table; for a file that is not a table,
@@ -54,7 +63,7 @@ data base request as data.table; for a file that is not a table,
   `filename` and none could be chosen, a data.table with the versions.
 }
 \description{
-Downloads a file and pins it, so later calls read it from the board. Files
+By default, downloads a file and pins it for later use. Files
 with extension dta, sav, csv, tsv, rds, parquet, xls or xlsx are read as
 tables (the first sheet of an Excel file) and pinned as `format`. Any other
 file (e.g., .do, .R, .pdf, .zip) is pinned as is and its path is returned.

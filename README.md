@@ -54,10 +54,30 @@ remotes::github_install("worldbank/dlw")
 library(dlw)
 ```
 
+### Reading GMD surveys from a drive
+
+With direct access, connect the drive and set `DLW_FILESERVER_ROOT` privately
+to the GMD folder that contains the country folders. A Windows network path
+or a mounted Mac folder works. The R option `dlw.fileserver_root` overrides
+that setting. Keep the address out of shared scripts.
+
+```r
+# One request, or all survey requests in this R session
+dlw_get_gmd("PRY", 2010, "GPWG", fileserver = TRUE)
+options(dlw.fileserver = TRUE)
+options(dlw.fileserver = FALSE)  # return to the default API route
+```
+
+Drive mode reads harmonized GMD surveys directly into memory. It uses the
+same version rules and stops if the folder or file is unavailable. It never
+uses the API or saved copies (pins) for these reads. For an exact filename,
+use `dlw_get_data()` for a table or `dlw_download_file()` with `path = NULL`
+for bytes. Catalog commands still use the API. Turn off drive mode for
+Support files.
+
 ### Token
 
-To begin working with `{dlw}`, you must provide your datalibweb API
-token using the `dlw_set_token()` function.
+For the online service, provide your datalibweb API token using the `dlw_set_token()` function.
 
 You can obtain or renew your token by visiting the [datalibweb
 page](https://datalibweb2.worldbank.org/) and following the instructions

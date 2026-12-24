@@ -1,11 +1,18 @@
-#' Get data from datalibweb (refactored)
+#' Get data from datalibweb
 #'
-#' Downloads a file and pins it, so later calls read it from the board. Files
+#' By default, downloads a file and pins it for later use. Files
 #' with extension dta, sav, csv, tsv, rds, parquet, xls or xlsx are read as
 #' tables (the first sheet of an Excel file) and pinned as `format`. Any other
 #' file (e.g., .do, .R, .pdf, .zip) is pinned as is and its path is returned.
 #' To save a file without pinning it, see [dlw_download_file].
 #'
+#' @param fileserver Set to TRUE to read harmonized GMD survey files (.dta)
+#'   directly from a connected drive. Set the private R option
+#'   `dlw.fileserver_root` or the environment variable `DLW_FILESERVER_ROOT`
+#'   to the GMD folder containing country folders. Use a Windows network path
+#'   or a mounted folder on macOS. The option takes precedence.
+#'   This mode reads into memory only, ignores pin settings, and stops on
+#'   failure without calling the API. Default: `getOption("dlw.fileserver", FALSE)`.
 #' @param filename character: Name of the file to save/read (required)
 #' @inheritParams dlw_country_catalog
 #' @inheritParams dlw_server_catalog
@@ -38,12 +45,19 @@ dlw_get_data <- function(country_code,
                          local_overwrite = FALSE,
                          version         = NULL,
                          verbose = getOption("dlw.verbose"),
-                         ...) {
-  format     <- match.arg(format)
+                         ...,
+                         fileserver = getOption("dlw.fileserver", FALSE)) {
 
   if (missing(filename) || is.null(filename)) {
     cli::cli_abort("{.arg filename} is a required argument.")
   }
+
+  if (fileserver) {
+    path <- drive_file(country_code, filename, server, list(...))
+    return(setDT(read_table(path, "dta", filename)))
+  }
+
+  format <- match.arg(format)
 
   # checked before reading the cache so a cached file cannot hide it
   if (is.null(list(...)[["year"]])) {
@@ -238,10 +252,21 @@ get_pin_name <- function(filename, version_arg, format, country_code = NULL,
 fetch_file <- function(country_code,
                        filename,
                        server = NULL,
-                       ...) {
+                       ...,
+                       fileserver = FALSE) {
 
   if (missing(filename) || is.null(filename)) {
     cli::cli_abort("{.arg filename} is a required argument.")
+  }
+
+  if (fileserver) {
+    path <- drive_file(country_code, filename, server, list(...))
+    return(list(
+      body = readBin(path, "raw", file.size(path)),
+      filename = basename(path),
+      content_type = "application/dta",
+      status = 200L
+    ))
   }
 
   # prepare the args for request
@@ -306,7 +331,9 @@ fetch_file <- function(country_code,
 #' @inheritParams dlw_get_data
 #' @param path character: where to save the file. If a directory, the file is
 #'   saved in it with the name given by the API. If `NULL` (default), the
-#'   file is not saved but returned as raw bytes.
+#'   file is returned as raw bytes. Leave this NULL for drive reads.
+#'   For drive files, status 200 and content type application/dta describe
+#'   a successful read. There is no HTTP response.
 #' @param overwrite logical: whether to replace an existing file at `path`.
 #'   Default is FALSE.
 #' @param ... additional request arguments (e.g., `year`, which is required,
@@ -329,7 +356,12 @@ dlw_download_file <- function(country_code,
                               server    = NULL,
                               path      = NULL,
                               overwrite = FALSE,
-                              ...) {
+                              ...,
+                              fileserver = getOption("dlw.fileserver", FALSE)) {
+
+  if (fileserver && !is.null(path)) {
+    cli::cli_abort("Drive reads are in memory only. Leave {.arg path} unset.")
+  }
 
   # fail before the request if the target is known
   if (!is.null(path) && !is_dir_path(path) && fs::file_exists(path) &&
@@ -341,6 +373,7 @@ dlw_download_file <- function(country_code,
   file <- fetch_file(country_code = country_code,
                      filename     = filename,
                      server       = server,
+                     fileserver   = fileserver,
                      ...)
 
   if (is.data.frame(file)) {
@@ -400,9 +433,7 @@ is_dir_path <- function(path) {
 #'   "COL_2010_GEIH_V04_M_V01_A_GMD_ALL.dta"; NULL for any other file name.
 #' @keywords internal
 filename_collection <- function(filename) {
-  # same pattern as in add_gmd_vars()
-  ptt <- "^[A-Za-z]+_[0-9]{4}_[^_]+_[Vv][0-9]{2}_M_[Vv][0-9]{2}_A_[^_]+_[^_]+\\.[A-Za-z]+$"
-  if (!grepl(ptt, filename)) {
+  if (!grepl(harmonized_pattern, filename)) {
     return(NULL)
   }
   toupper(strsplit(filename, "_|[.]")[[1]][8])

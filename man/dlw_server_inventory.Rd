@@ -2,7 +2,7 @@
 % Please edit documentation in R/dlw_server_catalog.R
 \name{dlw_server_inventory}
 \alias{dlw_server_inventory}
-\title{filter server catolog to show inventory by country and other variables}
+\title{filter server catalog to show inventory by country and other variables}
 \usage{
 dlw_server_inventory(country, server = NULL, ...)
 }
@@ -18,7 +18,7 @@ the purpose of easy programming. Not meant to be used by final user.}
 filter server catalog from [dlw_server_catalog]
 }
 \description{
-filter server catolog to show inventory by country and other variables
+filter server catalog to show inventory by country and other variables
 }
 \examples{
 \dontrun{

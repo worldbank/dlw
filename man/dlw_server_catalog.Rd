@@ -35,7 +35,7 @@ Server catalog
 }
 \examples{
 \dontrun{
-dlw_server_catalog(sever = "GMD")
+dlw_server_catalog(server = "GMD")
 }
 }
 \seealso{

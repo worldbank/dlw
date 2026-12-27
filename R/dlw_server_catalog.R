@@ -12,7 +12,7 @@
 #'
 #' @examples
 #' \dontrun{
-#' dlw_server_catalog(sever = "GMD")
+#' dlw_server_catalog(server = "GMD")
 #' }
 dlw_server_catalog <- function(server = NULL,
                               dlw_url = NULL,
@@ -53,7 +53,7 @@ dlw_server_catalog <- function(server = NULL,
   ctl
 }
 
-#' filter server catolog to show inventory by country and other variables
+#' filter server catalog to show inventory by country and other variables
 #'
 #' @inheritParams dlw_get_data
 #' @param country character. same as `country_code` in [dlw_get_data] but with

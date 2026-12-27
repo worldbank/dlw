@@ -25,7 +25,7 @@ dlw_get_gmd(
 
 \item{module}{character: module of GMD collection (e.g., ALL, GPWG, L)}
 
-\item{survey}{character: survey acronyn}
+\item{survey}{character: survey acronym}
 
 \item{filename}{character: File name}
 
@@ -57,10 +57,10 @@ is FALSE}
 }
 \value{
 If the call is unique, it will return the data. If not, it will
-  return the posibilities for the user to choose.
+  return the possibilities for the user to choose.
 }
 \description{
-This is a wrapper of dlw_get_data. It just build the calls to dlw_get_data,
+This is a wrapper of dlw_get_data. It just builds the calls to dlw_get_data,
 for ease of use.
 }
 \examples{

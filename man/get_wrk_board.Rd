@@ -2,7 +2,7 @@
 % Please edit documentation in R/dlw_get_data.R
 \name{get_wrk_board}
 \alias{get_wrk_board}
-\title{Get workign pips board}
+\title{Get working pins board}
 \usage{
 get_wrk_board(local, local_dir)
 }
@@ -17,6 +17,6 @@ in option dlw.local_dir which is set initially as "".}
 board from (pins) package
 }
 \description{
-Get workign pips board
+Get working pins board
 }
 \keyword{internal}

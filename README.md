@@ -81,7 +81,7 @@ allowing for easy and efficient access in subsequent operations.
 ``` r
 ctl <- dlw_server_catalog()
 #> Pruning cache
-#> ℹ saving ServerCatalog_GMD in .dlwevn
+#> ℹ saving ServerCatalog_GMD in .dlwenv
 ```
 
 The `{dlw}` package returns results as `data.table` objects, enabling
@@ -135,8 +135,8 @@ pry <- dlw_get_gmd(country_code = "PRY", year = 2011, module = "GPWG", vermast =
 #>   filename = "PRY_2011_EPH_V01_M_V03_A_GMD_GPWG.dta",
 #>   collection = "GMD"
 #> )
-#> ℹ saving last_req in .dlwevn
-#> ℹ saving last_raw_data in .dlwevn
+#> ℹ saving last_req in .dlwenv
+#> ℹ saving last_raw_data in .dlwenv
 #> Creating new version '20250617T202722Z-662d2'
 #> Writing to pin 'PRY_2011_EPH_V01_M_V03_A_GMD_GPWG.parquet'
 pry[, weighted.mean(welfare, weight, na.rm = TRUE)]
@@ -160,8 +160,8 @@ pry <- dlw_get_gmd(country_code = "PRY", year = 2011, module = "GPWG")
 #>   filename = "PRY_2011_EPH_V02_M_V01_A_GMD_GPWG.dta",
 #>   collection = "GMD"
 #> )
-#> ℹ saving last_req in .dlwevn
-#> ℹ saving last_raw_data in .dlwevn
+#> ℹ saving last_req in .dlwenv
+#> ℹ saving last_raw_data in .dlwenv
 #> Creating new version '20250617T202725Z-6bd54'
 #> Writing to pin 'PRY_2011_EPH_V02_M_V01_A_GMD_GPWG.parquet'
 pry[, weighted.mean(welfare, weight, na.rm = TRUE)]

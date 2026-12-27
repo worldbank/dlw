@@ -4,7 +4,7 @@ NULL
 #> NULL
 
 
-# data is comming from R/data.R
+# data is coming from R/data.R
 #' Store Datalibweb API token securely
 #' @param token The API token as a string
 #' @rdname token
@@ -91,7 +91,7 @@ dlw_remove_token <- function() {
   invisible(TRUE)
 }
 
-#' confirm wither the token is working correctly
+#' confirm whether the token is working correctly
 #'
 #' @inheritParams build_request
 #' @inheritParams dlw_country_catalog

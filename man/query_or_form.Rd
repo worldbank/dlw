@@ -11,7 +11,7 @@ query_or_form(method = c("GET", "POST"))
 Default is "GET".}
 }
 \value{
-correspongin httr2 function
+corresponding httr2 function
 }
 \description{
 select between query or form according to method

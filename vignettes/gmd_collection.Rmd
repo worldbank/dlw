@@ -33,7 +33,7 @@ To explore the catalog of data available on a server, use `dlw_server_catalog()`
 
 ``` r
 ctl <- dlw_server_catalog(server = "GMD")
-#> ℹ Returning ServerCatalog_GMD from .dlwevn
+#> ℹ Returning ServerCatalog_GMD from .dlwenv
 names(ctl)
 #>  [1] "ServerAlias"    "Country"        "Year"           "Survey"        
 #>  [5] "FilePath"       "Ext"            "FileSize"       "Timestamp"     
@@ -110,7 +110,7 @@ calls_pry20 <- dlw_get_gmd(country_code = "PRY",
                      module = "GPWG",
                      latest_version = FALSE)
 #> → your arguments do not uniquely identify a dataset.
-#> You need execute one of the following:
+#> You need to execute one of the following:
 #> 
 #> ── dlw_get_data Calls ─────────────────────────────────────────────────────────
 #> Call 1:

@@ -45,7 +45,7 @@ Retrieve Datalibweb API token, prompt if missing/expired
 
 Remove/reset the Datalibweb API token
 
-confirm wither the token is working correctly
+confirm whether the token is working correctly
 }
 \examples{
 \dontrun{

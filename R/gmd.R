@@ -1,13 +1,13 @@
 
 #' Get GMD data.
 #'
-#' This is a wrapper of dlw_get_data. It just build the calls to dlw_get_data,
+#' This is a wrapper of dlw_get_data. It just builds the calls to dlw_get_data,
 #' for ease of use.
 #'
 #' @inheritParams dlw_country_catalog
 #' @param year numeric: four digit year
 #' @param module character: module of GMD collection (e.g., ALL, GPWG, L)
-#' @param survey character: survey acronyn
+#' @param survey character: survey acronym
 #' @param filename character: File name
 #' @param vermast  character: Version of the master data in the form "vXX" where
 #'   X is a number of two digits like "01" or "02".
@@ -22,7 +22,7 @@
 #' @family GMD utilities
 #'
 #' @returns If the call is unique, it will return the data. If not, it will
-#'   return the posibilities for the user to choose.
+#'   return the possibilities for the user to choose.
 #' @export
 #'
 #' @examples
@@ -104,7 +104,7 @@ dlw_get_gmd <- function(country_code,
   if (length(calls) > 1) {
     if (verbose) {
       cli::cli_alert("your arguments do not uniquely identify a dataset.
-                     You need execute one of the following:")
+                     You need to execute one of the following:")
       print(calls)
 
     }

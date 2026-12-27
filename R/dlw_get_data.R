@@ -492,7 +492,7 @@ get_raw_data <- \(req) {
 
 
 
-#' Get workign pips board
+#' Get working pins board
 #'
 #' @inheritParams dlw_get_data
 #' @returns board from (pins) package

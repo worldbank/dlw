@@ -392,7 +392,7 @@ abort_dlw_error <- function(info) {
 #'
 #' @inheritParams build_request
 #'
-#' @returns correspongin httr2 function
+#' @returns corresponding httr2 function
 #' @keywords internal
 query_or_form <- function(method = c("GET", "POST")) {
   method <- toupper(method)

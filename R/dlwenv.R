@@ -32,7 +32,7 @@ get_from_dlwenv <- function(key, verbose =  FALSE) {
   x <- rlang::env_get(.dlwenv, key, default = NULL) |>  # Returns NULL if key doesn't exist
     copy() # make sure it does not get modified in the dlwenv
   if (verbose && !is.null(x)) {
-    cli::cli_alert_info("Returning {key} from .dlwevn")
+    cli::cli_alert_info("Returning {key} from .dlwenv")
   }
   x
 }
@@ -55,7 +55,7 @@ set_in_dlwenv <- function(key,
                           verbose =  FALSE) {
   rlang::env_poke(.dlwenv, key, value)
   if (verbose) {
-    cli::cli_alert_info("saving {key} in .dlwevn")
+    cli::cli_alert_info("saving {key} in .dlwenv")
   }
   invisible(value)  # Return value invisibly to avoid clutter in console
 }
